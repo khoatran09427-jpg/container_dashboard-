@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Quản lý TAG{% endblock %}
+{% block content %}
+<section class="grid">
+  {% for c in containers %}
+  <div class="panel card">
+    <h2>{{ c.name }}</h2>
+    <p>{{ c.tag }}</p>
+    <img src="{{ url_for('tag_qr', tag=c.tag) }}" alt="Mã QR của {{ c.tag }}" width="180" height="180">
+    <p><a href="{{ url_for('edit_tag', tag=c.tag) }}">Cấu hình</a></p>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

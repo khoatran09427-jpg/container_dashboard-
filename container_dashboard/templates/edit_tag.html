@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Cấu hình {{ c.tag }}{% endblock %}
+{% block content %}
+<form method="post" class="panel narrow">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <label>Tên <input name="name" value="{{ c.name }}" maxlength="50" required></label>
+  <label>Nhiệt độ tối thiểu (°C) <input type="number" step="any" name="temp_min" value="{{ c.temp_min }}" required></label>
+  <label>Nhiệt độ tối đa (°C) <input type="number" step="any" name="temp_max" value="{{ c.temp_max }}" required></label>
+  <label>Độ ẩm tối đa (%) <input type="number" step="any" min="0" max="100" name="hum_max" value="{{ c.hum_max }}" required></label>
+  <button>Lưu</button>
+</form>
+{% endblock %}

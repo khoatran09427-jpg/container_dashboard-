@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giám sát Container</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Giám sát Container</h1>
+    <nav><span id="status">Đang tải...</span> <a href="{{ url_for('tags') }}">Quản lý TAG</a></nav>
+  </header>
+  <main>
+    <section class="stats">
+      <div class="stat"><b id="total">0</b>Tổng container</div>
+      <div class="stat"><b id="alerting">0</b>Đang cảnh báo</div>
+      <div class="stat"><b id="doors">0</b>Cửa đang mở</div>
+    </section>
+    <section class="panel">
+      <h2>Cảnh báo</h2>
+      <ul id="alerts"></ul>
+    </section>
+    <section class="panel">
+      <h2>Danh sách container</h2>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th>Container</th><th>TAG</th><th>Nhiệt độ</th><th>Độ ẩm</th><th>Cửa</th><th>Trạng thái</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Lịch sử cảnh báo</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Container</th><th>Nội dung</th><th>Bắt đầu</th><th>Kết thúc</th></tr></thead>
+          <tbody id="history"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
