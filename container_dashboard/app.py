@@ -16,9 +16,9 @@ from reportlab.graphics.shapes import Drawing
 
 app = Flask(__name__)
 DB_PATH = Path(__file__).with_name("data.db")
-API_KEY = os.environ.get("API_KEY", "dev-key")
+API_KEY = os.environ.get("API_KEY", "khoa2026xyz")
 OFFLINE_AFTER = 60  # số giây không có dữ liệu thì coi là mất tín hiệu
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "admin123")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "123456abc")
 PUBLIC_URL = os.environ.get("PUBLIC_URL", "").rstrip("/")  # địa chỉ ghi vào mã QR
 app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
